@@ -83,7 +83,15 @@ export default function WorkoutPage() {
                   className={cn('card overflow-hidden transition-all duration-300',
                     isToday && 'ring-1'
                   )}
-                  style={isToday ? { ringColor: accent, borderColor: `${accent}40` } : {}}>
+style={
+  isToday
+    ? {
+        borderColor: `${accent}40`,
+        boxShadow: `0 0 0 1px ${accent}`
+      }
+    : {}
+}                  
+                  >
 
                   {/* Day header */}
                   <div

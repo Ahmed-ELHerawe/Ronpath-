@@ -22,7 +22,10 @@ export default function DashboardPage() {
   const today = new Date()
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
   const todayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][today.getDay()]
-  const todayPlan = weeklyPlan?.days.find(d => d.day === ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].includes(todayName) ? todayName : 'Mon')
+  //const todayPlan = weeklyPlan?.days.find(d => d.day === ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].includes(todayName) ? todayName : 'Mon')
+const todayPlan = weeklyPlan?.days.find(
+  d => d.day === todayName
+) || weeklyPlan?.days.find(d => d.day === 'Mon')
 
   // Build last 7 days weight chart
   const weightData = Array.from({ length: 7 }, (_, i) => {
