@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-900 text-white font-body antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(249, 115, 22, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(14, 165, 233, 0.04) 0%, transparent 50%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-fire-500;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-dark-card border border-dark-border rounded-2xl;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 hover:border-fire-500/30 hover:shadow-lg hover:shadow-fire-500/5;
+  }
+
+  .btn-primary {
+    @apply bg-fire-500 hover:bg-fire-600 text-white font-body font-semibold px-6 py-3 rounded-xl 
+           transition-all duration-200 hover:shadow-lg hover:shadow-fire-500/30 
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-card border border-dark-border hover:border-fire-500/50 text-white 
+           font-body font-medium px-6 py-3 rounded-xl transition-all duration-200 
+           hover:bg-white/5 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-gray-400 hover:text-white hover:bg-white/5 px-4 py-2 rounded-lg 
+           transition-all duration-200 font-body;
+  }
+
+  .input {
+    @apply bg-dark-800 border border-dark-border rounded-xl px-4 py-3 text-white 
+           placeholder-gray-600 focus:outline-none focus:border-fire-500/50 
+           focus:ring-1 focus:ring-fire-500/20 transition-all duration-200 w-full font-body;
+  }
+
+  .label {
+    @apply text-gray-400 text-sm font-body mb-1.5 block;
+  }
+
+  .section-title {
+    @apply font-display text-3xl tracking-wide text-white;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-body font-medium;
+  }
+
+  .badge-fire {
+    @apply badge bg-fire-500/15 text-fire-400 border border-fire-500/20;
+  }
+
+  .badge-iron {
+    @apply badge bg-iron-500/15 text-iron-500 border border-iron-500/20;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/20;
+  }
+
+  .stat-card {
+    @apply card p-6 flex flex-col gap-2;
+  }
+
+  .stat-value {
+    @apply font-display text-4xl tracking-wide;
+  }
+
+  .stat-label {
+    @apply text-gray-500 text-sm font-body;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 
+           hover:text-white hover:bg-white/5 transition-all duration-200 font-body text-sm;
+  }
+
+  .nav-link-active {
+    @apply nav-link bg-fire-500/10 text-fire-400 border border-fire-500/20;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-fire-400 to-fire-600 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+/* Custom theme variables support */
+.themed {
+  --accent: var(--user-accent, #f97316);
+  --accent-light: var(--user-accent-light, rgba(249, 115, 22, 0.15));
+}
+
+/* Chart tooltip */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #141414 !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 12px !important;
+}
+
+/* Progress bar */
+@keyframes progress-fill {
+  from { width: 0%; }
+  to { width: var(--progress); }
+}
+
+.progress-bar {
+  animation: progress-fill 1s ease-out forwards;
+}
